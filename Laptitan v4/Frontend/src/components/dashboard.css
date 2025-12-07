@@ -1,0 +1,290 @@
+/* src/components/dashboard.css */
+
+:root {
+  --bg: #050b2a;
+  --card-bg: #111a3d;
+  --card-bg-soft: #151f46;
+  --border: #28356b;
+  --text-main: #f9fafb;
+  --text-sub: #8b93b8;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #18224d 0, #050816 55%);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+.dash-root {
+  min-height: 100vh;
+  padding: 24px 32px 32px;
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dash-header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.dash-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.dash-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Overlay toggle button */
+
+.overlay-toggle-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(8, 13, 40, 0.9);
+  color: var(--text-main);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.overlay-toggle-btn:hover {
+  background: rgba(20, 32, 80, 0.95);
+  transform: translateY(-1px);
+}
+
+.overlay-toggle-btn.overlay-toggle-on {
+  background: linear-gradient(90deg, #23d18b, #4fff9f);
+  color: #050816;
+  border-color: #23d18b;
+}
+
+/* LIVE/Offline status pill */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border: 1px solid var(--border);
+  background: rgba(9, 12, 34, 0.9);
+}
+
+.status-pill.online {
+  border-color: #23d18b;
+}
+
+.status-pill.offline {
+  border-color: #ff4f68;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #23d18b;
+  box-shadow: 0 0 10px #23d18b;
+}
+
+/* Error text */
+
+.dash-error {
+  color: #f97373;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* GRID LAYOUT */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* CARDS */
+
+.card {
+  background: linear-gradient(145deg, var(--card-bg) 0, var(--card-bg-soft) 60%);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-big {
+  grid-column: span 2;
+}
+
+.card-wide {
+  grid-column: span 4;
+}
+
+.card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+}
+
+.card-main-number {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.unit {
+  font-size: 14px;
+  margin-left: 4px;
+  color: var(--text-sub);
+}
+
+.card-sub {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+/* Gear badge */
+
+.gear-badge {
+  text-align: right;
+}
+
+.gear-value {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* RPM bar */
+
+.rpm-bar-outer {
+  margin-top: 12px;
+  height: 10px;
+  border-radius: 999px;
+  background: #151a37;
+  overflow: hidden;
+}
+
+.rpm-bar-inner {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4f8dff, #6c5cff);
+  transition: width 0.08s linear;
+}
+
+/* PEDALS */
+
+.pedals {
+  display: flex;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.pedal {
+  flex: 1;
+}
+
+.pedal-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.pedal-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #15192a;
+  overflow: hidden;
+}
+
+.pedal-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.08s linear;
+}
+
+.pedal-fill.throttle {
+  background: linear-gradient(90deg, #23d18b, #4fff9f);
+}
+
+.pedal-fill.brake {
+  background: linear-gradient(90deg, #ff4f68, #ff9e53);
+}
+
+/* LAP CHIP */
+
+.card-chip {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(10, 18, 52, 0.9);
+  border: 1px solid #28356b;
+}
+
+/* DELTA */
+
+.delta-value {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.delta-faster {
+  color: #23d18b;
+}
+
+.delta-slower {
+  color: #ff4f68;
+}
+
+/* Fake placeholder */
+
+.fake-chart .chart-placeholder {
+  margin-top: 10px;
+  height: 120px;
+  border-radius: 14px;
+  border: 1px dashed #28356b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sub);
+  font-size: 12px;
+}

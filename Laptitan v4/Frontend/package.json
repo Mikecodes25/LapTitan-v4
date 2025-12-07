@@ -1,0 +1,57 @@
+{
+  "name": "laptitan-v4",
+  "version": "1.0.0",
+  "description": "LapTitan V4 desktop telemetry and AI coach",
+  "author": "LapTitan",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron": "electron .",
+    "electron-dev": "concurrently -k \"npm:dev\" \"npm:electron\"",
+    "electron-build": "npm run build && electron-builder --publish=always"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "electron-updater": "^6.1.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "concurrently": "^8.0.0",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.6.4",
+    "vite": "^4.5.0"
+  },
+  "build": {
+    "appId": "com.laptitan.v4",
+    "productName": "LapTitan V4",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "electron"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "electron/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Mikecodes25",
+        "repo": "LapTitan-v4",
+        "releaseType": "draft"
+      }
+    ]
+  }
+}
